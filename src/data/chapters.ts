@@ -174,6 +174,12 @@ export const CHAPTERS: ChapterSpec[] = [
         caption:
           'Solved in ray_tracer.py (with dynamic beam curvature q, p for caustic-safe TL) and pekeris.py (modal eigenvalues k_rm, Jensen et al. 2011).',
       },
+      {
+        label: 'Vector-Sensor Active Intensity DOA (Nehorai & Paldi 1994) & 3D Hyperbolic TDOA / GDOP',
+        latex: String.raw`\mathbf{I} = \tfrac{1}{2}\operatorname{Re}\!\left(P\,\mathbf{V}^*\right),\;\hat{\mathbf{u}} = -\frac{\mathbf{I}}{\|\mathbf{I}\|}; \qquad \|\mathbf{x}-\mathbf{s}_i\| - \|\mathbf{x}-\mathbf{s}_0\| = c\,\tau_{i0}, \quad \text{GDOP} = \sqrt{\operatorname{tr}\!\left((J^\top J)^{-1}\right)}`,
+        caption:
+          'Collocated 4-channel (P, Vx, Vy, Vz) active/reactive intensity DOA, GCC-PHAT sub-sample delay (Knapp & Carter 1976), and 3D hyperbolic TDOA with Jacobian GDOP (Spiesberger & Fristrup 1990) in localization.py.',
+      },
     ],
     mechanism: [
       'ray_tracer.py integrates the 2D ray and dynamic-beam ODEs over canonical Munk deep-water profiles, shallow thermoclines, piecewise-linear bathymetry, and optional sea-ice surface reflection loss, accumulating pH-aware Francois–Garrison absorption along each ray arc.',
@@ -192,6 +198,12 @@ export const CHAPTERS: ChapterSpec[] = [
         alt: 'Pekeris waveguide normal mode shapes and phase/group speed dispersion',
         caption:
           'Figure 2.2 — Analytical Pekeris waveguide modal eigenfunctions ψ_m(z) and modal phase/group dispersion curves verified against Jensen et al. (2011).',
+      },
+      {
+        src: '/assets/localization_doa_tdoa.png',
+        alt: 'Vector-sensor 3D DOA and 5-hydrophone 3D TDOA localization benchmark',
+        caption:
+          'Figure 2.3 — Vector-sensor active-intensity DOA across all 4 quadrants (Nehorai & Paldi 1994) and 5-hydrophone 3D hyperbolic TDOA fix with 2σ GDOP uncertainty ellipse (Spiesberger & Fristrup 1990).',
       },
     ],
     labs: ['acidification', 'tank-particle'],
@@ -232,6 +244,11 @@ export const CHAPTERS: ChapterSpec[] = [
         path: 'mariphony-physics/src/mariphony_physics/pekeris.py',
         symbols: 'PekerisWaveguide, solve_pekeris_modes(), pekeris_cutoff_frequency_hz(), pekeris_transmission_loss_db()',
         role: 'Pekeris waveguide normal-mode eigenvalue solver and coherent modal TL.',
+      },
+      {
+        path: 'mariphony-physics/src/mariphony_physics/localization.py',
+        symbols: 'estimate_vector_doa(), triangulate_bearings_2d(), gcc_phat_delay(), localize_tdoa_3d()',
+        role: 'Vector-sensor 3D DOA (Nehorai & Paldi 1994), GCC-PHAT (Knapp & Carter 1976), and 3D hyperbolic TDOA with GDOP (Spiesberger & Fristrup 1990).',
       },
     ],
     limitations: [
@@ -579,8 +596,8 @@ export const CHAPTERS: ChapterSpec[] = [
       },
       {
         path: 'mariphony-policy/src/mariphony_policy/maritime/routing.py',
-        symbols: 'plan_slowdown_corridor(), source_level_reduction_db()',
-        role: 'Dynamic whale-safe vessel slowdown corridor optimizer emitting GeoJSON.',
+        symbols: 'plan_slowdown_corridor(), plan_corridor_from_localization(), source_level_reduction_db()',
+        role: 'Dynamic whale-safe vessel slowdown corridors with 2σ localization uncertainty padding emitting GeoJSON.',
       },
       {
         path: 'mariphony-policy/src/mariphony_policy/restoration/enrichment.py',
