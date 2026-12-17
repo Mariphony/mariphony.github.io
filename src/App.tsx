@@ -158,6 +158,7 @@ export function App() {
               <span className="meta-pill">ISO 18405 / HMD</span>
               <span className="meta-pill">NMFS 2024 v3.0</span>
               <span className="meta-pill">JCGM 100:2008</span>
+              <span className="meta-pill">Zenodo Archived (v0.2.0)</span>
               <span className="meta-pill">Apache-2.0 / CERN-OHL-S v2</span>
             </div>
 
@@ -300,7 +301,78 @@ export function App() {
           <footer className="site-footer">
             <div>
               <span className="mono-accent">MARIPHONY</span> · Open-Source Marine Bioacoustics
-              Ecosystem (v0.2.0)
+              Ecosystem (v0.2.0) · Zenodo DOIs:{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317141"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                spec
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317145"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                physics
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317149"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                vault
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317151"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                ai
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317157"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                twin
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317159"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                policy
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317161"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                hw
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://doi.org/10.5281/zenodo.25317163"
+                target="_blank"
+                rel="noreferrer"
+                className="doi-link"
+              >
+                studio
+              </a>
             </div>
             <div className="mono-muted">
               Apache-2.0 / CERN-OHL-S v2 · Zero-Animation Scientific Publication
