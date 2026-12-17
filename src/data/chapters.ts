@@ -110,22 +110,22 @@ export const CHAPTERS: ChapterSpec[] = [
     codeTrace: [
       {
         path: 'mariphony-spec/src/mariphony_spec/standards/iso18405.py',
-        symbols: 'AcousticQuantity, ISO18405Reference, convert_level()',
+        symbols: 'ISO18405Quantity, ISO18405ReferenceSpec, linear_to_iso18405_db(), convert_reference_db()',
         role: 'Enforces ISO 18405:2017 quantity types, reference values, and unit conversions.',
       },
       {
         path: 'mariphony-spec/src/mariphony_spec/schemas/hmd.py',
-        symbols: 'HybridMillidecadeSpectrum, generate_hmd_bands()',
+        symbols: 'HMDBand, HybridMillidecadeSpectrum, generate_hmd_bands()',
         role: 'Generates exact 1 Hz / millidecade frequency edges and validates HMD PSD arrays.',
       },
       {
-        path: 'mariphony-spec/src/mariphony_spec/schemas/eov.py',
-        symbols: 'SensorHardwareMetadata, DeploymentMetadata, LabTankMetadata, RecordingAsset',
+        path: 'mariphony-spec/src/mariphony_spec/schemas/sensors.py',
+        symbols: 'SensorHardwareMetadata, CalibrationCurve, RecordingAsset (recording.py), DeploymentMetadata (deployment.py)',
         role: 'Ocean Sound EOV core Pydantic v2 models with 100% test coverage.',
       },
       {
-        path: 'mariphony-spec/src/mariphony_spec/ontology/taxonomy.py',
-        symbols: 'AcousticOntologyRegistry, BIO.MYSTERY.*',
+        path: 'mariphony-spec/src/mariphony_spec/ontology/taxa.py',
+        symbols: 'OntologyLoader (loader.py), BIO.MYSTERY.*',
         role: 'Multi-taxa BIO/GEO/ANT hierarchy including fishes, invertebrates, larvae, and mystery IDs.',
       },
     ],
@@ -210,27 +210,27 @@ export const CHAPTERS: ChapterSpec[] = [
     codeTrace: [
       {
         path: 'mariphony-physics/src/mariphony_physics/seawater.py',
-        symbols: 'mackenzie_sound_speed(), francois_garrison_absorption()',
+        symbols: 'sound_speed_m_s(), francois_garrison_components(), sound_absorption_db_per_km()',
         role: 'Mackenzie (1981) sound speed and Francois–Garrison (1982) pH-aware absorption.',
       },
       {
         path: 'mariphony-physics/src/mariphony_physics/particle_motion.py',
-        symbols: 'spherical_particle_velocity(), pressure_gradient_error()',
+        symbols: 'plane_wave_particle_velocity(), spherical_wave_particle_velocity(), pressure_gradient_acceleration()',
         role: 'Near-field 1/kr particle velocity boost and dual-hydrophone gradient aliasing bounds.',
       },
       {
-        path: 'mariphony-physics/src/mariphony_physics/tank.py',
-        symbols: 'compute_tank_modes(), evaluate_tank_experiment()',
+        path: 'mariphony-physics/src/mariphony_physics/tank_calibrator.py',
+        symbols: 'RectangularTank, rectangular_tank_modes(), schroeder_frequency_hz(), assess_experiment_frequency()',
         role: 'Rectangular tank eigenmodes, Schroeder cutoff, and artifact severity classifier.',
       },
       {
         path: 'mariphony-physics/src/mariphony_physics/ray_tracer.py',
-        symbols: 'trace_gaussian_beams(), compute_tl_grid()',
+        symbols: 'GaussianBeamConfig, trace_gaussian_beams(), rayleigh_reflection_coeff()',
         role: '2D Gaussian beam ray tracer with dynamic beam widths, bathymetry, and Rayleigh bottom loss.',
       },
       {
         path: 'mariphony-physics/src/mariphony_physics/pekeris.py',
-        symbols: 'solve_pekeris_modes(), pekeris_coherent_tl()',
+        symbols: 'PekerisWaveguide, solve_pekeris_modes(), pekeris_cutoff_frequency_hz(), pekeris_transmission_loss_db()',
         role: 'Pekeris waveguide normal-mode eigenvalue solver and coherent modal TL.',
       },
     ],
@@ -300,8 +300,8 @@ export const CHAPTERS: ChapterSpec[] = [
         role: 'Computes calibrated Hybrid Millidecade Spectra validated against mariphony-spec.',
       },
       {
-        path: 'mariphony-vault/src/mariphony_vault/sanitizer/scrubber.py',
-        symbols: 'sanitize_recording(), apply_tonal_notches(), fuzz_coordinates()',
+        path: 'mariphony-vault/src/mariphony_vault/sanitizer/acoustic_scrubber.py',
+        symbols: 'AcousticScrubConfig, scrub_audio(), apply_notch_filter(), sanitized_recording_asset()',
         role: 'DEFENSE_SANITIZED narrowband machinery notch scrubber and coordinate quantization.',
       },
       {
@@ -389,12 +389,12 @@ export const CHAPTERS: ChapterSpec[] = [
     codeTrace: [
       {
         path: 'mariphony-ai/src/mariphony_ai/models/calibration.py',
-        symbols: 'TemperatureScaler, mc_dropout_uncertainty(), compute_ece()',
+        symbols: 'TemperatureScaler, mc_dropout_predict(), expected_calibration_error()',
         role: 'Post-hoc temperature scaling, ECE metric, epistemic uncertainty, and is_ood_mystery detection.',
       },
       {
         path: 'mariphony-ai/src/mariphony_ai/benchmarks/runner.py',
-        symbols: 'run_benchmark_suite(), compute_si_sdr()',
+        symbols: 'run_benchmark(), scale_invariant_sdr()',
         role: 'Reproducible macro-F1, AUROC, ECE, SI-SDR, and Wenz/rain MAE benchmark runner.',
       },
       {
@@ -481,22 +481,22 @@ export const CHAPTERS: ChapterSpec[] = [
       },
       {
         path: 'mariphony-twin/src/mariphony_twin/sources/emerging_noise.py',
-        symbols: 'DeepSeaMiningSource, FloatingOffshoreWindSource, compute_footprint(propagation_mode="ray_trace")',
+        symbols: 'DeepSeaMiningSource, FloatingOffshoreWindSource, simulate_source_footprint(propagation_mode="ray_trace")',
         role: 'Emerging industrial noise footprints with analytical and 2D ray-trace propagation modes.',
       },
       {
         path: 'mariphony-twin/src/mariphony_twin/ecology/pcod.py',
-        symbols: 'simulate_pcod(), TAXON_PRESETS',
+        symbols: 'simulate_pcod(), PcodRequest, TaxonPreset',
         role: '20-year stochastic bioenergetic PCoD simulator with 4 marine taxon presets.',
       },
       {
         path: 'mariphony-twin/src/mariphony_twin/ecology/sensitivity.py',
-        symbols: 'run_pcod_sobol_analysis()',
+        symbols: 'compute_pcod_sobol_sensitivity(), PcodSensitivityRequest',
         role: 'Saltelli (2010) Sobol S_i and S_Ti global sensitivity analysis for PCoD.',
       },
       {
         path: 'mariphony-twin/src/mariphony_twin/ecology/multi_stressor.py',
-        symbols: 'run_multi_stressor_cascade()',
+        symbols: 'simulate_multi_stressor_cascade(), MultiStressorRequest, InteractionMode',
         role: 'Synergistic multi-stressor risk cube and 4-tier marine food-web cascade solver.',
       },
     ],
@@ -569,7 +569,7 @@ export const CHAPTERS: ChapterSpec[] = [
     codeTrace: [
       {
         path: 'mariphony-policy/src/mariphony_policy/thresholds/weighting.py',
-        symbols: 'auditory_weighting_db(), compute_weighted_sel_24h(), NMFS_2024_PARAMS, SOUTHALL_2019_PARAMS',
+        symbols: 'auditory_weighting_db(), compute_weighted_sel_24h_db(), evaluate_weighted_spectrum(), GuidanceStandard',
         role: 'Exact NMFS (2024) v3.0 and Southall (2019) frequency-weighting filters and SEL_24h integration.',
       },
       {
@@ -578,13 +578,13 @@ export const CHAPTERS: ChapterSpec[] = [
         role: 'Unified compliance engine spanning cetaceans, Ziphiidae, fishes, invertebrates, and larvae.',
       },
       {
-        path: 'mariphony-policy/src/mariphony_policy/routing/corridor.py',
-        symbols: 'optimize_slowdown_corridor(), ross_source_reduction_db()',
+        path: 'mariphony-policy/src/mariphony_policy/maritime/routing.py',
+        symbols: 'plan_slowdown_corridor(), source_level_reduction_db()',
         role: 'Dynamic whale-safe vessel slowdown corridor optimizer emitting GeoJSON.',
       },
       {
-        path: 'mariphony-policy/src/mariphony_policy/restoration/baci.py',
-        symbols: 'evaluate_reef_baci()',
+        path: 'mariphony-policy/src/mariphony_policy/restoration/enrichment.py',
+        symbols: 'plan_enrichment(), track_baci(), evaluate_baci_period()',
         role: 'Calibrated particle-motion reef playback planner and BACI statistical test.',
       },
     ],
@@ -668,12 +668,12 @@ export const CHAPTERS: ChapterSpec[] = [
       },
       {
         path: 'mariphony-hw/tools/src/mariphony_hw_tools/calibration_bench.py',
-        symbols: 'compute_gum_uncertainty(), export_spec_calibration()',
+        symbols: 'compute_gum_uncertainty(), run_bench_calibration(), export_calibration_json()',
         role: 'JCGM 100:2008 (GUM) k=2 uncertainty propagation exporting valid mariphony-spec JSON.',
       },
       {
         path: 'mariphony-hw/tools/src/mariphony_hw_tools/pressure_vessel.py',
-        symbols: 'evaluate_pressure_vessel(), MATERIALS',
+        symbols: 'analyze_pressure_vessel(), VesselMaterial, lame_inner_wall_stresses()',
         role: 'Lamé thick-walled cylinder yield + von Mises + elastic buckling depth calculator.',
       },
       {

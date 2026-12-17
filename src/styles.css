@@ -47,6 +47,10 @@ a:hover {
   text-decoration: underline;
 }
 
+.main-column {
+  min-width: 0;
+}
+
 code {
   font-family: var(--font-mono);
   font-size: 0.86em;
@@ -55,6 +59,8 @@ code {
   border-radius: 4px;
   padding: 1px 5px;
   color: #e4e4e7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Sticky 48px top bar */
@@ -633,6 +639,8 @@ code {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius);
   padding: 14px 18px;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .math-label {
@@ -645,6 +653,7 @@ code {
 
 .math-display {
   overflow-x: auto;
+  max-width: 100%;
   padding: 4px 0;
   color: var(--text-primary);
 }
@@ -1250,8 +1259,25 @@ code {
 }
 
 @media (max-width: 640px) {
+  .topbar-inner {
+    padding: 0 12px;
+  }
+  .brand-rev,
   .topnav {
     display: none;
+  }
+  .page-layout {
+    padding: 20px 14px 64px;
+  }
+  .hero-title {
+    font-size: 26px;
+  }
+  .bib-item {
+    flex-direction: column;
+  }
+  .slowdown-sliders,
+  .slowdown-readout {
+    grid-template-columns: 1fr;
   }
   .byte-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
