@@ -1,0 +1,83 @@
+:root,
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #09090B;
+  --md-default-bg-color--light: #0F0F12;
+  --md-default-bg-color--lighter: #18181B;
+  --md-default-fg-color: #FAFAFA;
+  --md-default-fg-color--light: #A1A1AA;
+  --md-default-fg-color--lighter: #71717A;
+  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.08);
+  --md-primary-fg-color: #0F0F12;
+  --md-primary-fg-color--light: #18181B;
+  --md-primary-fg-color--dark: #09090B;
+  --md-primary-bg-color: #FAFAFA;
+  --md-accent-fg-color: #38BDF8;
+  --md-typeset-a-color: #38BDF8;
+  --md-code-bg-color: #0F0F12;
+  --md-code-fg-color: #E4E4E7;
+  --md-footer-bg-color: #09090B;
+  --md-footer-bg-color--dark: #09090B;
+}
+
+.md-header {
+  background-color: #09090B;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none !important;
+}
+
+.md-tabs {
+  background-color: #0F0F12;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset code,
+.md-typeset pre {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+
+.md-typeset pre > code {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset table:not([class]) {
+  background-color: #0F0F12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #18181B;
+  color: #FAFAFA;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.md-typeset img {
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: #0F0F12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #38BDF8;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  border-left-color: #F59E0B;
+}
+
+.md-typeset .admonition.danger,
+.md-typeset details.danger {
+  border-left-color: #F43F5E;
+}

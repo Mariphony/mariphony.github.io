@@ -1,0 +1,79 @@
+site_name: Mariphony — Scientific Whitepaper & Architecture
+site_url: https://mariphony.github.io
+site_description: Comprehensive scientific whitepaper, mathematical derivations, and Architecture Decision Records (ADRs) for the 8-repository Mariphony marine bioacoustics ecosystem.
+repo_name: Mariphony/mariphony.github.io
+repo_url: https://github.com/Mariphony/mariphony.github.io
+
+theme:
+  name: material
+  logo: assets/mariphony-avatar.png
+  favicon: assets/mariphony-avatar.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/mariphony.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Overview: index.md
+  - Whitepaper Chapters:
+      - 1. Standards & Ontology (spec): chapters/01-standards-and-ontology.md
+      - 2. Underwater Physics (physics): chapters/02-underwater-physics.md
+      - 3. Data Vault & Sanitizer (vault): chapters/03-data-vault-and-sanitizer.md
+      - 4. Physics-Informed AI (ai): chapters/04-physics-informed-ai.md
+      - 5. Ocean Digital Twin (twin): chapters/05-ocean-digital-twin.md
+      - 6. Policy & Conservation (policy): chapters/06-policy-and-conservation.md
+      - 7. Open Hardware & Metrology (hw): chapters/07-open-hardware-and-metrology.md
+      - 8. Instrumentation UI (studio): chapters/08-instrumentation-ui.md
+  - Architecture Decisions (ADRs):
+      - ADR Index: adrs/index.md
+      - ADR-001 8-Repo Ecosystem vs Monorepo: adrs/ADR-001-ecosystem-vs-monorepo.md
+      - ADR-002 uv, Git Sources & Strict Typing: adrs/ADR-002-uv-and-strict-typing.md
+      - ADR-003 ISO 18405 & HMD Canonical Format: adrs/ADR-003-iso18405-and-hmd.md
+      - ADR-004 Pure-Python Ray Tracer & Pekeris: adrs/ADR-004-pure-python-solvers.md
+      - ADR-005 Chunked Zarr + STAC vs WAV/BLOBs: adrs/ADR-005-zarr-stac-storage.md
+      - ADR-006 PCEN, Physics Augment & Temp Scaling: adrs/ADR-006-pcen-calibration.md
+      - ADR-007 Dual Pressure + Particle Motion Policy: adrs/ADR-007-dual-regulatory-engine.md
+      - ADR-008 C11 Core, 50B Telemetry & KiCad: adrs/ADR-008-c11-hardware-telemetry.md
+      - ADR-009 Dark Instrument UI vs Dashboards: adrs/ADR-009-instrument-ui.md
+      - ADR-010 v0.2.0 Limits & Roadmap to v1.0: adrs/ADR-010-limitations-and-roadmap.md
+  - References & Citation: references.md

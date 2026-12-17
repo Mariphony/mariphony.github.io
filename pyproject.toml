@@ -1,0 +1,12 @@
+[project]
+name = "mariphony-docs"
+version = "0.2.0"
+description = "Scientific whitepaper, mathematical derivations, and Architecture Decision Records for the Mariphony marine bioacoustics ecosystem."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+    "pymdown-extensions>=10.7",
+]

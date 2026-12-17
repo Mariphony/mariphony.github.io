@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="Mariphony v0.2.0 Research Platform Hero Banner">
+  <rect width="1280" height="340" fill="#09090B" />
+  <g stroke="#27272A" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="68" x2="1280" y2="68" />
+    <line x1="0" y1="136" x2="1280" y2="136" />
+    <line x1="0" y1="204" x2="1280" y2="204" />
+    <line x1="0" y1="272" x2="1280" y2="272" />
+    <line x1="160" y1="0" x2="160" y2="340" />
+    <line x1="320" y1="0" x2="320" y2="340" />
+    <line x1="480" y1="0" x2="480" y2="340" />
+    <line x1="640" y1="0" x2="640" y2="340" />
+    <line x1="800" y1="0" x2="800" y2="340" />
+    <line x1="960" y1="0" x2="960" y2="340" />
+    <line x1="1120" y1="0" x2="1120" y2="340" />
+  </g>
+  <!-- Acoustic wave-interference contours -->
+  <g fill="none">
+    <path d="M 0 250 Q 160 190 320 235 T 640 220 T 960 245 T 1280 210" stroke="#38BDF8" stroke-width="2.0" opacity="0.72" />
+    <path d="M 0 268 Q 180 218 360 252 T 720 238 T 1040 264 T 1280 235" stroke="#38BDF8" stroke-width="1.3" opacity="0.42" />
+    <path d="M 0 286 Q 210 245 420 274 T 840 262 T 1280 268" stroke="#38BDF8" stroke-width="1.0" opacity="0.22" />
+    <path d="M 0 232 Q 190 280 380 222 T 760 254 T 1100 205 T 1280 240" stroke="#F59E0B" stroke-width="1.6" opacity="0.62" />
+    <path d="M 0 214 Q 200 262 400 208 T 800 236 T 1280 222" stroke="#F59E0B" stroke-width="1.0" opacity="0.30" />
+  </g>
+  <!-- Outer instrument frame -->
+  <rect x="20" y="20" width="1240" height="300" rx="6" fill="none" stroke="#27272A" stroke-width="1.2" />
+  <!-- Top telemetry header strip -->
+  <text x="48" y="54" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="2">ISO 18405:2017 · HMD SOUNDCOOP · JENSEN 2011 · NMFS 2024 v3.0 · JCGM 100:2008 GUM</text>
+  <rect x="1124" y="38" width="108" height="24" rx="4" fill="#0F0F12" stroke="#38BDF8" stroke-width="1" />
+  <text x="1178" y="54" fill="#38BDF8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">RELEASE v0.2.0</text>
+  <!-- Main wordmark -->
+  <text x="640" y="148" fill="#FAFAFA" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="56" font-weight="700" letter-spacing="12">MARIPHONY</text>
+  <text x="640" y="188" fill="#A1A1AA" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="400">Open-Source Full-Stack Marine Bioacoustics &amp; Ocean Sound Research Platform</text>
+  <!-- Footer coordinate stamp -->
+  <text x="48" y="302" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">8 REPOSITORIES · 5 FASTAPI MICROSERVICES (:8000–:8004) · KICAD 8 + C11 EDGE-AI HARDWARE · APACHE-2.0 / CERN-OHL-S v2</text>
+</svg>
