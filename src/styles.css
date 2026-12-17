@@ -90,6 +90,8 @@ code {
   gap: 10px;
   color: var(--text-primary);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand:hover {
@@ -101,6 +103,7 @@ code {
   height: 24px;
   border-radius: 4px;
   border: 1px solid var(--border-hairline);
+  flex-shrink: 0;
 }
 
 .brand-wordmark {
@@ -108,6 +111,7 @@ code {
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 
 .brand-rev {
@@ -117,18 +121,27 @@ code {
   border: 1px solid var(--border-hairline);
   border-radius: 4px;
   padding: 1px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .topnav {
   display: flex;
   align-items: center;
   gap: 18px;
+  white-space: nowrap;
 }
 
 .topnav a {
   color: var(--text-secondary);
   font-size: 12.5px;
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.topbar .btn-secondary {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .topnav a:hover {
@@ -449,6 +462,12 @@ code {
 
 .arch-node:focus {
   outline: none;
+}
+
+.arch-inspector {
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
 }
 
 .inspector-body {
@@ -1011,6 +1030,12 @@ code {
   flex-wrap: wrap;
 }
 
+.packet-crc-controls .btn-secondary {
+  min-width: 132px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .packet-hint {
   margin: 0;
   padding: 10px 16px 0;
@@ -1063,6 +1088,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-height: 112px;
 }
 
 .packet-inspector-top {
@@ -1189,6 +1215,12 @@ code {
   gap: 14px;
 }
 
+.bib-item button {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 110px;
+}
+
 .bib-item-main {
   display: flex;
   flex-direction: column;
@@ -1238,6 +1270,9 @@ code {
 
 /* Responsive breakpoints */
 @media (max-width: 1060px) {
+  .brand-rev {
+    display: none;
+  }
   .page-layout {
     grid-template-columns: 1fr;
   }
@@ -1250,11 +1285,20 @@ code {
   .slowdown-bar {
     grid-template-columns: 1fr;
   }
+  .arch-inspector {
+    min-height: 0;
+  }
   .gaps-grid,
   .lab-controls-grid,
   .kpi-strip,
   .packet-inspector-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .topnav {
+    display: none;
   }
 }
 

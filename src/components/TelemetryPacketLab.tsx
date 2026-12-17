@@ -27,6 +27,15 @@ export function TelemetryPacketLab() {
 
   const selected = TELEMETRY_FIELDS.find((f) => f.id === selectedId) ?? TELEMETRY_FIELDS[0]
 
+  const decodedDisplay =
+    selected.id === 'crc'
+      ? crcValid
+        ? selected.sampleDecoded
+        : `0x${wireCrc.toString(16).toUpperCase().padStart(4, '0')} wire ≠ 0x${computedCrc.toString(16).toUpperCase().padStart(4, '0')} calc (MISMATCH)`
+      : selected.id === 'confidence' && corruptByte
+        ? '231 (90.6% — BIT FLIPPED)'
+        : selected.sampleDecoded
+
   return (
     <div id="lab-telemetry-packet" className="panel lab-card">
       <div className="panel-header">
@@ -103,7 +112,7 @@ export function TelemetryPacketLab() {
           </div>
           <div>
             <div className="inspector-label">DECODED VALUE</div>
-            <div className="mono-val">{selected.sampleDecoded}</div>
+            <div className="mono-val">{decodedDisplay}</div>
           </div>
         </div>
         <p className="inspector-text">

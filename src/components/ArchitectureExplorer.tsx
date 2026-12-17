@@ -8,17 +8,18 @@ interface NodePos {
   w: number
   h: number
   tier: string
+  shortSub: string
 }
 
 const NODE_LAYOUT: NodePos[] = [
-  { id: 'hw', x: 24, y: 120, w: 158, h: 66, tier: 'EDGE' },
-  { id: 'spec', x: 222, y: 120, w: 162, h: 66, tier: 'CONTRACT' },
-  { id: 'physics', x: 432, y: 20, w: 166, h: 48, tier: ':8000' },
-  { id: 'vault', x: 432, y: 78, w: 166, h: 48, tier: ':8001' },
-  { id: 'ai', x: 432, y: 136, w: 166, h: 48, tier: ':8002' },
-  { id: 'twin', x: 432, y: 194, w: 166, h: 48, tier: ':8003' },
-  { id: 'policy', x: 432, y: 252, w: 166, h: 48, tier: ':8004' },
-  { id: 'studio', x: 646, y: 120, w: 166, h: 66, tier: ':5173' },
+  { id: 'hw', x: 18, y: 120, w: 164, h: 66, tier: 'EDGE', shortSub: 'KiCad · C11 · CAD' },
+  { id: 'spec', x: 220, y: 120, w: 168, h: 66, tier: 'SPEC', shortSub: 'ISO 18405 · HMD' },
+  { id: 'physics', x: 432, y: 20, w: 170, h: 48, tier: ':8000', shortSub: '2D Rays · Pekeris' },
+  { id: 'vault', x: 432, y: 78, w: 170, h: 48, tier: ':8001', shortSub: 'Zarr · HMD · Scrub' },
+  { id: 'ai', x: 432, y: 136, w: 170, h: 48, tier: ':8002', shortSub: 'PCEN · SSL · ONNX' },
+  { id: 'twin', x: 432, y: 194, w: 170, h: 48, tier: ':8003', shortSub: 'PCoD · Sobol · AIS' },
+  { id: 'policy', x: 432, y: 252, w: 170, h: 48, tier: ':8004', shortSub: 'NMFS 24 · Routing' },
+  { id: 'studio', x: 648, y: 120, w: 170, h: 66, tier: ':5173', shortSub: 'React · Three.js' },
 ]
 
 export function ArchitectureExplorer() {
@@ -49,13 +50,13 @@ export function ArchitectureExplorer() {
             aria-label="Mariphony 8-repository interactive architecture graph"
           >
             {/* Connectors: hw -> spec */}
-            <line x1="182" y1="153" x2="222" y2="153" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
+            <line x1="182" y1="153" x2="220" y2="153" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
 
             {/* Connectors: spec -> 5 services */}
             {[44, 102, 160, 218, 276].map((cy) => (
               <path
                 key={`s-${cy}`}
-                d={`M 384 153 C 408 153, 408 ${cy}, 432 ${cy}`}
+                d={`M 388 153 C 410 153, 410 ${cy}, 432 ${cy}`}
                 fill="none"
                 stroke="rgba(56,189,248,0.35)"
                 strokeWidth="1.2"
@@ -66,7 +67,7 @@ export function ArchitectureExplorer() {
             {[44, 102, 160, 218, 276].map((cy) => (
               <path
                 key={`st-${cy}`}
-                d={`M 598 ${cy} C 622 ${cy}, 622 153, 646 153`}
+                d={`M 602 ${cy} C 625 ${cy}, 625 153, 648 153`}
                 fill="none"
                 stroke="rgba(245,158,11,0.32)"
                 strokeWidth="1.2"
@@ -120,7 +121,7 @@ export function ArchitectureExplorer() {
                     fontFamily="Inter, sans-serif"
                     fontSize="10"
                   >
-                    {repo.portOrInterface}
+                    {pos.shortSub}
                   </text>
                   <text
                     x={pos.x + pos.w - 10}

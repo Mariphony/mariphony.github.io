@@ -58,15 +58,18 @@ export function PolicyWeightingLab() {
       },
       legend: {
         top: 4,
-        right: 10,
+        left: 58,
+        right: 14,
+        type: 'scroll',
+        pageTextStyle: { color: '#A1A1AA' },
         textStyle: { color: '#A1A1AA', fontSize: 10.5, fontFamily: 'Inter, sans-serif' },
       },
-      grid: { left: 54, right: 20, top: 38, bottom: 40 },
+      grid: { left: 62, right: 34, top: 44, bottom: 42 },
       xAxis: {
         type: 'log',
         name: 'Frequency (Hz)',
         nameLocation: 'middle',
-        nameGap: 24,
+        nameGap: 25,
         min: 10,
         max: 200000,
         nameTextStyle: { color: '#A1A1AA', fontSize: 11 },
@@ -77,8 +80,11 @@ export function PolicyWeightingLab() {
       yAxis: {
         type: 'value',
         name: 'W_aud(f) (dB)',
+        nameLocation: 'middle',
+        nameGap: 42,
         min: -70,
-        max: 5,
+        max: 0,
+        interval: 10,
         nameTextStyle: { color: '#A1A1AA', fontSize: 11 },
         axisLine: { lineStyle: { color: 'rgba(255,255,255,0.14)' } },
         axisLabel: { color: '#A1A1AA', fontFamily: 'JetBrains Mono, monospace', fontSize: 10 },
@@ -93,7 +99,10 @@ export function PolicyWeightingLab() {
       <div className="panel-header">
         <div>
           <span className="lab-tag">INTERACTIVE LAB 03 · REGULATORY ACOUSTICS</span>
-          <h4 className="lab-title">NMFS (2024) v3.0 Weighting &amp; Ross Vessel Slowdown</h4>
+          <h4 className="lab-title">
+            {standard === 'nmfs_2024_v3' ? 'NMFS (2024) v3.0' : 'Southall (2019)'} Weighting &amp;
+            Ross Vessel Slowdown
+          </h4>
         </div>
         <div className="seg-control" role="group" aria-label="Weighting standard selector">
           <button
@@ -122,6 +131,7 @@ export function PolicyWeightingLab() {
               key={g}
               type="button"
               className={`group-toggle ${on ? 'on' : ''}`}
+              aria-pressed={on}
               onClick={() => toggleGroup(g)}
               style={{ borderColor: on ? meta.color : undefined }}
             >
