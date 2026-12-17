@@ -38,7 +38,7 @@ export function PolicyWeightingLab() {
     const series = ALL_GROUPS.filter((g) => activeGroups[g]).map((g) => {
       const meta = WEIGHTING_PARAMS[standard][g]
       return {
-        name: `${g} — ${meta.label}`,
+        name: meta.label,
         type: 'line',
         showSymbol: false,
         itemStyle: { color: meta.color },

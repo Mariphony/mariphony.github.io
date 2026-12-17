@@ -465,7 +465,7 @@ code {
 }
 
 .arch-inspector {
-  min-height: 560px;
+  min-height: 592px;
   display: flex;
   flex-direction: column;
 }
@@ -1028,6 +1028,12 @@ code {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.packet-crc-controls .risk-badge {
+  min-width: 196px;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .packet-crc-controls .btn-secondary {
