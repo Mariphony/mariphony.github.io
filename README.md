@@ -1,13 +1,30 @@
-# Mariphony Scientific Whitepaper, Math Book & ADRs
+# Mariphony — Interactive Scientific Whitepaper & Architecture
 
-Source repository for **[https://mariphony.github.io](https://mariphony.github.io)** — the comprehensive scientific whitepaper, mathematical derivation reference, and Architecture Decision Record (ADR) site for the 8-repository [Mariphony](https://github.com/Mariphony) marine bioacoustics ecosystem (`v0.2.0`).
+Live site: **[https://mariphony.github.io](https://mariphony.github.io)**
 
-## Local Preview & Strict Build
+Interactive dark-mode (`#09090B`) scientific monograph, mathematical derivation book, and Architecture Decision Records (`ADR-001`–`ADR-010`) for the 8-repository [Mariphony](https://github.com/Mariphony) marine bioacoustics ecosystem (`v0.2.0`).
+
+Built with **Vite + React + TypeScript + pure modular CSS + KaTeX + Apache ECharts** featuring 4 zero-backend client-side interactive labs:
+1. **Ocean Acidification & Francois–Garrison Absorption Explorer** (`pH 7.5–8.3`, temperature, salinity, depth)
+2. **Aquarium Standing-Wave & Near-Field `kr` Particle-Motion Lab** (rectangular eigenmodes, Schroeder cutoff, `1/kr` boost)
+3. **NMFS (2024) v3.0 / Southall (2019) Auditory Weighting & Ross Slowdown Lab**
+4. **50-Byte C11 Telemetry Packet & CRC-16-CCITT Wire Explorer**
+
+## Local Development
 
 ```bash
-uv sync
-uv run mkdocs build --strict
-uv run mkdocs serve
+npm ci
+npx tsc --noEmit
+npm run dev
 ```
 
-Licensed under the [Apache License 2.0](LICENSE).
+## Production Build
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
+## License
+
+Apache-2.0 — see [LICENSE](LICENSE).
