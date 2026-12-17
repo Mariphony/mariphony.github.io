@@ -10,6 +10,7 @@ export interface RepoNodeSpec {
   keyFiles: string[]
   papers: string[]
   githubUrl: string
+  zenodoDoi: string
 }
 
 export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
@@ -24,15 +25,16 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     coreMath: [
       'Lamé thick-walled cylinder yield & elastic buckling',
       'JCGM 100:2008 (GUM) k=2 expanded calibration uncertainty',
-      '50-byte big-endian binary telemetry + CRC-16-CCITT',
+      'C11 active-intensity 3D bearing + 50-byte CRC-16 telemetry',
     ],
     keyFiles: [
       'electronics/kicad/mariphony_node.kicad_sch',
-      'firmware/hal/stm32u5_esp32s3_hal.c',
+      'firmware/src/edge_runner.c',
       'tools/src/mariphony_hw_tools/calibration_bench.py',
     ],
-    papers: ['JCGM 100:2008', 'ISO 18405:2017', 'Nedelec et al. (2016)'],
+    papers: ['JCGM 100:2008', 'ISO 18405:2017', 'Nedelec et al. (2016)', 'Nehorai & Paldi (1994)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-hw',
+    zenodoDoi: '10.5281/zenodo.25317161',
   },
   {
     id: 'spec',
@@ -54,6 +56,7 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     ],
     papers: ['ISO 18405:2017', 'Martin et al. (2021)', 'Tyack et al. (2023)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-spec',
+    zenodoDoi: '10.5281/zenodo.25317141',
   },
   {
     id: 'physics',
@@ -62,19 +65,20 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     layer: 'service',
     portOrInterface: 'FastAPI :8000',
     accent: '#38BDF8',
-    gapSolved: 'Plane-wave & lossless approximations that miss ocean acidification, near-field kr < 1, tank artifacts, and SOFAR refraction.',
+    gapSolved: 'Plane-wave & lossless approximations that miss ocean acidification, near-field kr < 1, tank artifacts, SOFAR refraction, and 3D localization.',
     coreMath: [
       'Mackenzie (1981) sound speed & Francois–Garrison (1982) pH absorption',
-      'Spherical-wave 1/kr particle velocity & rectangular tank eigenmodes',
       '2D Gaussian beam ray tracing & Pekeris waveguide normal modes',
+      'Vector-sensor 3D DOA (Nehorai & Paldi), GCC-PHAT & 3D TDOA (GDOP)',
     ],
     keyFiles: [
-      'src/mariphony_physics/seawater.py',
       'src/mariphony_physics/ray_tracer.py',
       'src/mariphony_physics/pekeris.py',
+      'src/mariphony_physics/localization.py',
     ],
-    papers: ['Francois & Garrison (1982)', 'Hester et al. (2008)', 'Jensen et al. (2011)', 'Rogers et al. (2016)'],
+    papers: ['Francois & Garrison (1982)', 'Jensen et al. (2011)', 'Nehorai & Paldi (1994)', 'Spiesberger & Fristrup (1990)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-physics',
+    zenodoDoi: '10.5281/zenodo.25317145',
   },
   {
     id: 'vault',
@@ -91,11 +95,12 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     ],
     keyFiles: [
       'src/mariphony_vault/hmd/converter.py',
-      'src/mariphony_vault/sanitize/scrubber.py',
+      'src/mariphony_vault/sanitizer/acoustic_scrubber.py',
       'src/mariphony_vault/datasets/connectors.py',
     ],
     papers: ['Parsons et al. (2022)', 'NOAA NCEI (2017)', 'Williams et al. (2025)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-vault',
+    zenodoDoi: '10.5281/zenodo.25317149',
   },
   {
     id: 'ai',
@@ -117,6 +122,7 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     ],
     papers: ['Lostanlen et al. (2019)', 'Le Roux et al. (2019)', 'Guo et al. (2017)', 'Marques et al. (2013)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-ai',
+    zenodoDoi: '10.5281/zenodo.25317151',
   },
   {
     id: 'twin',
@@ -138,6 +144,7 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     ],
     papers: ['Williams et al. (2022)', 'Pirotta et al. (2018)', 'Saltelli et al. (2010)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-twin',
+    zenodoDoi: '10.5281/zenodo.25317157',
   },
   {
     id: 'policy',
@@ -146,19 +153,20 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     layer: 'service',
     portOrInterface: 'FastAPI :8004',
     accent: '#F43F5E',
-    gapSolved: 'Pressure-only marine-mammal PTS rules that omit NMFS 2024 v3.0 weighting, particle motion, masking, and reef BACI trials.',
+    gapSolved: 'Pressure-only marine-mammal PTS rules that omit NMFS 2024 v3.0 weighting, particle motion, masking, and localized slowdown corridors.',
     coreMath: [
       'Exact NMFS (2024) v3.0 & Southall (2019) W_aud(f) (LF/HF/VHF/PCW/OCW)',
-      'Rulebook 2026.1 across 8 taxa + communication-space loss',
+      '2σ uncertainty-padded slowdown corridors from localized acoustic fixes',
       'Ross 60 log10(v0/v) slowdowns + near-field-safe BACI reef enrichment',
     ],
     keyFiles: [
       'src/mariphony_policy/thresholds/weighting.py',
-      'src/mariphony_policy/thresholds/rulebook.py',
+      'src/mariphony_policy/maritime/routing.py',
       'examples/case_studies/01_shipping_slowdown_corridor.py',
     ],
     papers: ['NMFS (2024)', 'Southall et al. (2019)', 'MacGillivray et al. (2019)', 'Gordon et al. (2019)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-policy',
+    zenodoDoi: '10.5281/zenodo.25317159',
   },
   {
     id: 'studio',
@@ -170,15 +178,16 @@ export const ECOSYSTEM_REPOS: RepoNodeSpec[] = [
     gapSolved: 'Disconnected notebooks and sluggish Python dashboard wrappers unable to render 60 fps 3D tanks, spectrograms, and GPU maps.',
     coreMath: [
       'Decoupled 5-API health-probed topology (:8000–:8004)',
+      '3D Tank, 2D Ray Trace, DOA/TDOA Localization & MapLibre Ocean Twin',
       'Zero-animation #09090B oscilloscope instrument visual system',
-      'Explicit LIVE API vs LOCAL provenance tracking',
     ],
     keyFiles: [
+      'web/src/components/physics/Localization.tsx',
       'web/src/components/physics/RayTrace.tsx',
-      'web/src/components/vault/HmdPanel.tsx',
       'docker-compose.yml',
     ],
     papers: ['Tyack et al. (2023)', 'Duarte et al. (2021)'],
     githubUrl: 'https://github.com/Mariphony/mariphony-studio',
+    zenodoDoi: '10.5281/zenodo.25317163',
   },
 ]

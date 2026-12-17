@@ -194,6 +194,14 @@ export function ArchitectureExplorer() {
               >
                 GitHub Repo
               </a>
+              <a
+                href={`https://doi.org/${selected.zenodoDoi}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary"
+              >
+                Zenodo DOI
+              </a>
             </div>
           </div>
         </aside>
